@@ -28,4 +28,7 @@ public class Account {
 
     @OneToMany(mappedBy = "account")
     List<Profile> profiles = new ArrayList<>();
+
+    @OneToMany(mappedBy = "account")
+    List<Session> sessions = new ArrayList<>();
 }

@@ -36,6 +36,9 @@ public class Profile {
     @OneToMany(mappedBy = "profile")
     List<WatchHistory> watchHistory = new ArrayList<>();
 
+    @OneToMany(mappedBy = "profile")
+    List<Session> sessions = new ArrayList<>();
+
     public Integer getAge() {
         return Year.now().getValue() - birthYear;
     }

@@ -8,6 +8,9 @@ erDiagram
     PROFILE ||--o{ WATCH_HISTORY : has
     PROGRAM ||--o{ WATCH_HISTORY : watched
     EPISODE ||--o{ WATCH_HISTORY : watched
+    
+    ACCOUNT ||--o{ SESSION : has
+    PROFILE ||--o{ SESSION : uses
 
     PROGRAM {
         long id PK
@@ -47,5 +50,12 @@ erDiagram
         long program_id FK "NULL"
         long episode_id FK "NULL"
         double percentage_watched "Between 0-100"
+    }
+    
+    SESSION {
+        uuid uuid PK
+        long account_id FK
+        long profile_id FK "NULL"
+        localdatetime valid_until
     }
 ```
