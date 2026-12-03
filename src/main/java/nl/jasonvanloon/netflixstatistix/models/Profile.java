@@ -26,7 +26,7 @@ public class Profile {
     String name;
 
     @Min(1900)
-    @NotBlank
+    @NotNull
     Integer birthYear;
 
     @ManyToOne(optional = false)
