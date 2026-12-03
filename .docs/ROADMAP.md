@@ -4,14 +4,14 @@
 - [x] Spring Boot-project aanmaken.
 - [x] PostgreSQL database opzetten.
 - [x] Databaseverbinding configureren.
-- [ ] Basisstructuur van het project opzetten (packages).
+- [X] Basisstructuur van het project opzetten (packages).
 - [x] Controleren of de applicatie verbinding kan maken met de database.
 
 ## 2. Database ontwerpen
 - [x] Database modellen (entities) aanmaken.
 - [x] Relaties tussen de modellen opzetten.
 - [x] ERD maken.
-- [ ] Testdata voorbereiden (films, series, afleveringen en accounts).
+- [X] Testdata voorbereiden (films, series, afleveringen en accounts).
 
 ## 3. Authenticatie
 - [ ] Inloggen met accountnaam.
