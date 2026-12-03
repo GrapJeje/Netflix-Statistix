@@ -14,10 +14,10 @@
 - [X] Testdata voorbereiden (films, series, afleveringen en accounts).
 
 ## 3. Authenticatie
-- [ ] Inloggen met accountnaam.
-- [ ] Ingelogde account opslaan tijdens de sessie.
+- [X] Inloggen met accountnaam.
+- [X] Ingelogde account opslaan tijdens de sessie.
 - [ ] Uitloggen.
-- [ ] Toegang tot gegevens beperken tot het ingelogde account.
+- [X] Toegang tot gegevens beperken tot het ingelogde account.
 - [ ] Nieuw account kunnen aanmaken.
 
 ## 4. Profielen beheren
