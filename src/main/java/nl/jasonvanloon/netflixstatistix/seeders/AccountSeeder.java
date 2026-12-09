@@ -1,11 +1,10 @@
 package nl.jasonvanloon.netflixstatistix.seeders;
 
 import lombok.RequiredArgsConstructor;
-import org.springframework.stereotype.Component;
-
 import nl.jasonvanloon.netflixstatistix.models.Account;
 import nl.jasonvanloon.netflixstatistix.repositories.AccountRepository;
 import nl.jasonvanloon.netflixstatistix.seeders.utils.Seeder;
+import org.springframework.stereotype.Component;
 
 import java.util.List;
 

@@ -1,14 +1,13 @@
 package nl.jasonvanloon.netflixstatistix.seeders.utils;
 
 import lombok.RequiredArgsConstructor;
+import nl.jasonvanloon.netflixstatistix.seeders.*;
 import org.jspecify.annotations.NonNull;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
 import org.springframework.context.annotation.Configuration;
-
-import nl.jasonvanloon.netflixstatistix.seeders.*;
 
 @Configuration
 @RequiredArgsConstructor
