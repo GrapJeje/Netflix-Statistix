@@ -1,20 +1,33 @@
+
 <div xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
-     layout:decorate="~{layouts/base}"
+     layout:decorate="~{layouts/auth}"
      layout:fragment="content">
 
-    <h1>Login</h1>
+    <article class="auth-card">
+        <header>
+            <h1>Inloggen</h1>
+            <p>Welkom terug bij Netflix Statistix.</p>
+        </header>
 
-    <form hx-post="/login">
-        <select name="accountId" required>
-            <option value="" disabled selected>Select an account</option>
+        <form hx-post="/login">
+            <label for="accountId">Selecteer je account</label>
 
-            <option th:each="account : ${accounts}"
-                    th:value="${account.id}"
-                    th:text="${account.name}">
-            </option>
-        </select>
+            <select id="accountId" name="accountId" required>
+                <option value="" disabled selected>Kies een account</option>
 
-        <button type="submit">Login</button>
-    </form>
+                <option th:each="account : ${accounts}"
+                        th:value="${account.id}"
+                        th:text="${account.name}">
+                </option>
+            </select>
+
+            <button type="submit">Inloggen</button>
+        </form>
+
+        <footer>
+            Nog geen account?
+            <a href="/register">Registreer je hier</a>
+        </footer>
+    </article>
 
 </div>

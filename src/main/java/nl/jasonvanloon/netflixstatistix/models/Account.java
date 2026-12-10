@@ -20,6 +20,7 @@ public class Account {
 
     @NotBlank
     @Size(max = 255)
+    @Column(unique = true)
     String name;
 
     // Street, number, addition, city

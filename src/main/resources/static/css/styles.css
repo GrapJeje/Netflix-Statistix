@@ -1,0 +1,57 @@
+.container {
+    width: 80%;
+    margin: 0 auto;
+}
+
+:root {
+    --pico-background-color: #141414;
+    --pico-color: #ffffff;
+    --pico-primary: #e50914;
+    --pico-primary-background: #e50914;
+    --pico-primary-border: #e50914;
+    --pico-primary-hover-background: #b80710;
+    --pico-primary-hover-border: #b80710;
+    --pico-card-background-color: #1f1f1f;
+    --pico-card-border-color: #292929;
+    --pico-form-element-background-color: #333333;
+    --pico-form-element-border-color: #444444;
+    --pico-form-element-color: #ffffff;
+}
+
+body {
+    background: #141414;
+    min-height: 100vh;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 420px;
+    padding: 2rem;
+}
+
+.auth-card header,
+.auth-card footer {
+    background: transparent;
+    border: none;
+    padding: 0;
+}
+
+.auth-card h1 {
+    margin-bottom: 0.5rem;
+}
+
+.auth-card header p,
+.auth-card footer {
+    color: #b3b3b3;
+}
+
+.auth-card button {
+    width: 100%;
+    margin-top: 1rem;
+    font-weight: bold;
+}
+
+.auth-card a {
+    color: #ffffff;
+    font-weight: bold;
+}

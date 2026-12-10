@@ -1,0 +1,30 @@
+<div xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+     layout:decorate="~{layouts/auth}"
+     layout:fragment="content">
+
+    <article class="auth-card">
+        <header>
+            <h1>Account aanmaken</h1>
+            <p>Begin met het ontdekken van je kijkstatistieken.</p>
+        </header>
+
+        <form th:fragment="form" hx-post="/register" hx-target="this" hx-swap="outerHTML">
+
+            <div th:if="${error}" role="alert" class="pico-background-red-500"
+                 style="padding:.75rem 1rem;border-radius:.5rem;margin-bottom:1rem;">
+                <span th:text="${error}">Foutmelding</span>
+            </div>
+
+            <input type="text" name="name" placeholder="Account naam" th:value="${name}" required>
+            <input type="text" name="address" placeholder="Adres" th:value="${address}" required>
+
+            <button type="submit">Registreren</button>
+        </form>
+
+        <footer>
+            Heb je al een account?
+            <a href="/login">Log hier in</a>
+        </footer>
+    </article>
+
+</div>

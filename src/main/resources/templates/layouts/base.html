@@ -1,19 +1,45 @@
 <!DOCTYPE html>
 <html lang="en"
-      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      xmlns:th="http://www.thymeleaf.org"
+      data-theme="dark">
 
 <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
     <title layout:title-pattern="$CONTENT_TITLE | Netflix Statistix">
         Netflix Statistix
     </title>
 
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.classless.red.min.css">
     <script src="https://unpkg.com/htmx.org@2.0.4"></script>
 </head>
 
 <body>
-<main layout:fragment="content">
-    Content goes here
-</main>
-</body>
+    <header>
+        <nav>
+            <ul>
+                <li>
+                    <a href="/">
+                        <strong>NETFLIX</strong> <small>STATISTIX</small>
+                    </a>
+                </li>
+            </ul>
+            <ul>
+                <li>
+                    <button hx-post="/logout"
+                            hx-swap="none">
+                        Uitloggen
+                    </button>
+                </li>
+            </ul>
+        </nav>
+    </header>
 
+    <main layout:fragment="content" class="container">
+        Content goes here
+    </main>
+</body>
 </html>

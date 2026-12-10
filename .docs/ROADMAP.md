@@ -16,9 +16,9 @@
 ## 3. Authenticatie
 - [X] Inloggen met accountnaam.
 - [X] Ingelogde account opslaan tijdens de sessie.
-- [ ] Uitloggen.
+- [X] Uitloggen.
 - [X] Toegang tot gegevens beperken tot het ingelogde account.
-- [ ] Nieuw account kunnen aanmaken.
+- [X] Nieuw account kunnen aanmaken.
 
 ## 4. Profielen beheren
 - [ ] Overzicht van alle profielen binnen een account.
