@@ -15,7 +15,20 @@ Om het project te kunnen starten heb je de volgende programma's nodig:
 
 Clone de repository naar je computer en open het project in IntelliJ IDEA.
 
-### 2. Docker starten
+### 2. Environment variables instellen
+
+Maak in de hoofdmap van het project een `.env`-bestand aan.
+
+Vul hierin de volgende gegevens in:
+
+```dotenv
+DB_NAME=netflixstatistix
+DB_USERNAME=root
+DB_PASSWORD=test // Naar jouw keuze
+DB_PORT=5432
+```
+
+### 3. Docker starten
 
 Zorg ervoor dat Docker Desktop actief is.
 
@@ -26,19 +39,6 @@ docker compose up -d
 ```
 
 Hiermee wordt de PostgreSQL-database gestart.
-
-### 3. Environment variables instellen
-
-Maak in de hoofdmap van het project een `.env`-bestand aan.
-
-Vul hierin de volgende gegevens in:
-
-```dotenv
-DB_NAME=netflixstatistix
-DB_USERNAME=root
-DB_PASSWORD=test
-DB_PORT=5432
-```
 
 ### 4. Spring Boot starten
 
@@ -51,6 +51,8 @@ Spring Boot maakt verbinding met de PostgreSQL-database. Hibernate maakt vervolg
 ### 5. Controleren of alles werkt
 
 Je kunt in IntelliJ IDEA bij het Database-venster controleren of de database verbonden is.
+
+Eerst moet je een nieuwe 'data source' toevoegen aan de IDEA zelf. Meer informatie: https://www.jetbrains.com/help/idea/connecting-to-a-database.html
 
 De database heet `netflixstatistix`. Onder `schemas > public > tables` kun je de aangemaakte tabellen bekijken.
 
