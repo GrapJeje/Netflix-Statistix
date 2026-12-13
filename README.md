@@ -53,3 +53,9 @@ Spring Boot maakt verbinding met de PostgreSQL-database. Hibernate maakt vervolg
 Je kunt in IntelliJ IDEA bij het Database-venster controleren of de database verbonden is.
 
 De database heet `netflixstatistix`. Onder `schemas > public > tables` kun je de aangemaakte tabellen bekijken.
+
+# Gallerij
+
+|           Home            |                   Profiles                   |
+|:-------------------------:|:--------------------------------------------:|
+| ![Home](.assets/home.png) |      ![Profiles](.assets/profiles.png)       |
