@@ -6,6 +6,8 @@ import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.NotNull;
 import lombok.Getter;
 import lombok.Setter;
+import org.hibernate.annotations.OnDelete;
+import org.hibernate.annotations.OnDeleteAction;
 
 @Entity
 @Getter
@@ -19,14 +21,17 @@ public class WatchHistory {
     @NotNull
     @ManyToOne(optional = false)
     @JoinColumn(name = "profile_id", nullable = false)
+    @OnDelete(action = OnDeleteAction.CASCADE)
     Profile profile;
 
     @ManyToOne
     @JoinColumn(name = "program_id")
+    @OnDelete(action = OnDeleteAction.CASCADE)
     Program program;
 
     @ManyToOne
     @JoinColumn(name = "episode_id")
+    @OnDelete(action = OnDeleteAction.CASCADE)
     Episode episode;
 
     @NotNull

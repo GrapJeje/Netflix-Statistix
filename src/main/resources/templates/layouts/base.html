@@ -1,9 +1,8 @@
 <!DOCTYPE html>
-<html lang="en"
+<html lang="nl"
       xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
       xmlns:th="http://www.thymeleaf.org"
       data-theme="dark">
-
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -12,34 +11,44 @@
         Netflix Statistix
     </title>
 
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.red.min.css">
     <link rel="stylesheet" th:href="@{/css/styles.css}">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.classless.red.min.css">
     <script src="https://unpkg.com/htmx.org@2.0.4"></script>
 </head>
 
 <body>
-    <header>
-        <nav>
-            <ul>
-                <li>
-                    <a href="/">
-                        <strong>NETFLIX</strong> <small>STATISTIX</small>
-                    </a>
-                </li>
-            </ul>
-            <ul>
-                <li>
-                    <button hx-post="/logout"
-                            hx-swap="none">
-                        Uitloggen
-                    </button>
-                </li>
-            </ul>
-        </nav>
-    </header>
+<header class="container">
+    <nav>
+        <ul>
+            <li>
+                <a href="/">
+                    <strong>NETFLIX</strong> <small>STATISTIX</small>
+                </a>
+            </li>
+        </ul>
+        <ul dir="rtl">
+            <li>
+                <details class="dropdown">
+                    <!-- The profile list is loaded on the first click -->
+                    <summary role="button" class="outline secondary" aria-label="Profiel wisselen"
+                             hx-get="/profile/menu" hx-target="next ul" hx-trigger="click once">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <circle cx="12" cy="8" r="4"/>
+                            <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z"/>
+                        </svg>
+                    </summary>
+                    <!-- dir="rtl" makes the menu open towards the left -->
+                    <ul dir="rtl">
+                        <li aria-busy="true">Laden</li>
+                    </ul>
+                </details>
+            </li>
+        </ul>
+    </nav>
+</header>
 
-    <main layout:fragment="content" class="container">
-        Content goes here
-    </main>
+<main layout:fragment="content" class="container">
+    Content goes here
+</main>
 </body>
 </html>

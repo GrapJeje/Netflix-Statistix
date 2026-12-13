@@ -1,0 +1,18 @@
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="menu">
+    <li>
+        <a href="/profiles">Profielen beheren</a>
+    </li>
+    <li>
+        <!-- Check this URL against your account controller -->
+        <a href="#" hx-post="/account/delete" hx-swap="none"
+           hx-confirm="Weet je zeker dat je je account en alle gegevens wilt verwijderen? Dit kan niet ongedaan worden gemaakt.">
+            Account en gegevens verwijderen
+        </a>
+    </li>
+    <li>
+        <button hx-post="/logout"
+                hx-swap="none">
+            Uitloggen
+        </button>
+    </li>
+</th:block>

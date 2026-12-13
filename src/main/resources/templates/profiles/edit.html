@@ -1,0 +1,42 @@
+<div xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+     layout:decorate="~{layouts/base}"
+     layout:fragment="content">
+
+    <article class="auth-card profile-form">
+        <header>
+            <h1>Profiel bewerken</h1>
+            <p>Pas de gegevens aan of verwijder het profiel.</p>
+        </header>
+
+        <!-- On validation errors htmx only swaps this form -->
+        <form id="edit-form" th:object="${profile}"
+              hx-post="/profile/edit" hx-target="this" hx-select="#edit-form" hx-swap="outerHTML">
+
+            <input type="hidden" name="profileId" th:value="${profileId}">
+
+            <label>
+                Naam
+                <input type="text" th:field="*{name}" required>
+            </label>
+            <small class="error" th:each="error : ${#fields.errors('name')}" th:text="${error}"></small>
+
+            <label>
+                Geboortejaar
+                <input type="number" th:field="*{birthYear}" required>
+            </label>
+            <small class="error" th:each="error : ${#fields.errors('birthYear')}" th:text="${error}"></small>
+
+            <button type="submit">Opslaan</button>
+        </form>
+
+        <form hx-post="/profile/delete" hx-confirm="Weet je zeker dat je dit profiel wilt verwijderen?">
+            <input type="hidden" name="profileId" th:value="${profileId}">
+            <button type="submit" class="outline secondary">Profiel verwijderen</button>
+        </form>
+
+        <footer>
+            <a href="/profiles">Terug naar profielen</a>
+        </footer>
+    </article>
+
+</div>

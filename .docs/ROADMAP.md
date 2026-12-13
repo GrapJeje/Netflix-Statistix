@@ -21,12 +21,12 @@
 - [X] Nieuw account kunnen aanmaken.
 
 ## 4. Profielen beheren
-- [ ] Overzicht van alle profielen binnen een account.
-- [ ] Profiel aanmaken.
-- [ ] Profiel bewerken.
-- [ ] Profiel verwijderen.
-- [ ] Profiel selecteren om de applicatie te gebruiken.
-- [ ] Account + data kunnen verwijderen
+- [X] Overzicht van alle profielen binnen een account.
+- [X] Profiel aanmaken.
+- [X] Profiel bewerken.
+- [X] Profiel verwijderen.
+- [X] Profiel selecteren om de applicatie te gebruiken.
+- [X] Account + data kunnen verwijderen
 
 ## 5. Programmaoverzicht
 - [ ] Overzichtspagina met alle films en series.

@@ -55,3 +55,54 @@ body {
     color: #ffffff;
     font-weight: bold;
 }
+
+.profiles {
+    text-align: center;
+}
+
+.profiles header p {
+    color: #b3b3b3;
+}
+
+.profile-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 2rem;
+}
+
+.profile-card {
+    width: 11rem;
+}
+
+.profile-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    aspect-ratio: 1;
+    font-size: 4rem;
+    font-weight: bold;
+}
+
+.profile-avatar:hover,
+.profile-avatar:focus-visible {
+    border-color: #ffffff;
+}
+
+.profile-form {
+    margin: 2rem auto;
+}
+
+.error {
+    display: block;
+    color: var(--pico-primary-background);
+    margin-bottom: 1rem;
+}
+
+div:has(> .auth-card:not(.profile-form)) {
+    display: grid;
+    place-items: center;
+    min-height: 90vh;
+}

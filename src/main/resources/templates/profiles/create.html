@@ -1,0 +1,35 @@
+<div xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+     layout:decorate="~{layouts/base}"
+     layout:fragment="content">
+
+    <article class="auth-card profile-form">
+        <header>
+            <h1>Nieuw profiel</h1>
+            <p>Voeg iemand toe die meekijkt.</p>
+        </header>
+
+        <!-- On validation errors htmx only swaps this form -->
+        <form id="create-form" th:object="${profile}"
+              hx-post="/profile/create" hx-target="this" hx-select="#create-form" hx-swap="outerHTML">
+
+            <label>
+                Naam
+                <input type="text" th:field="*{name}" required>
+            </label>
+            <small class="error" th:each="error : ${#fields.errors('name')}" th:text="${error}"></small>
+
+            <label>
+                Geboortejaar
+                <input type="number" th:field="*{birthYear}" required min="1900" max="2026">
+            </label>
+            <small class="error" th:each="error : ${#fields.errors('birthYear')}" th:text="${error}"></small>
+
+            <button type="submit">Profiel aanmaken</button>
+        </form>
+
+        <footer>
+            <a href="/profiles">Terug naar profielen</a>
+        </footer>
+    </article>
+
+</div>

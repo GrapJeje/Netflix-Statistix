@@ -8,6 +8,7 @@ import lombok.RequiredArgsConstructor;
 import nl.jasonvanloon.netflixstatistix.models.Account;
 import nl.jasonvanloon.netflixstatistix.models.Session;
 import nl.jasonvanloon.netflixstatistix.repositories.AccountRepository;
+import nl.jasonvanloon.netflixstatistix.services.CookieService;
 import nl.jasonvanloon.netflixstatistix.services.SessionService;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
@@ -30,35 +31,28 @@ public class AuthController {
     final SessionService sessionService;
 
     @GetMapping("/login")
-    public String index(Model model) {
+    public String index(Model model, HttpServletRequest request) {
+        // Normal page load, so use a server-side redirect
+        if (this.isLoggedIn(request)) return "redirect:/";
+
         model.addAttribute("accounts", repository.findAll());
 
         return "auth/login";
     }
 
     @GetMapping("/register")
-    public String register() {
+    public String register(HttpServletRequest request) {
+        if (this.isLoggedIn(request)) return "redirect:/";
+
         return "auth/register";
     }
 
     @PostMapping("/login")
     public void login(@RequestParam Long accountId, HttpServletRequest request, HttpServletResponse response) {
-        Cookie[] cookies = request.getCookies();
-
         // Users that are logged in, cannot be logged in again
         if (this.isLoggedIn(request)) {
             response.setHeader("HX-Redirect", "/");
             return;
-        }
-
-        if (cookies != null) {
-            // Check if you have a running session
-            for (Cookie cookie : cookies) {
-                if (!cookie.getName().equals("token")) continue;
-
-                String token = cookie.getValue();
-                sessionService.invalidateSession(token);
-            }
         }
 
         Account account = repository.findById(accountId).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
@@ -84,14 +78,14 @@ public class AuthController {
             return;
         }
 
-        if (cookies != null) {
-            // Check if you have a running session
-            for (Cookie cookie : cookies) {
-                if (!cookie.getName().equals("token")) continue;
+        // Remove the selected profile
+        CookieService.removeCookie(request, response, "selected_profile");
 
-                String token = cookie.getValue();
-                sessionService.invalidateSession(token);
-            }
+        // Check if you have a running session
+        String token = sessionService.getTokenFromCookies(request);
+        if (token != null) {
+            sessionService.invalidateSession(token);
+            CookieService.removeCookie(request, response, "token"); // Delete out of the session data
         }
 
         response.setHeader("HX-Redirect", "/login");
@@ -103,7 +97,7 @@ public class AuthController {
         // Users that are logged in, cannot register a new account
         if (this.isLoggedIn(request)) {
             response.setHeader("HX-Redirect", "/");
-            return "index";
+            return null;
         }
 
         // Validation errors
@@ -126,24 +120,15 @@ public class AuthController {
             return "auth/register :: form";
         }
 
-        // Create a new session for the newly created account
+        // Create a new session, login() also sets the HX-Redirect header
         this.login(account.getId(), request, response);
-        return "index";
+        return null;
     }
 
     boolean isLoggedIn(HttpServletRequest request) {
-        Cookie[] cookies = request.getCookies();
+        String token = sessionService.getTokenFromCookies(request);
 
-        if (cookies != null) {
-            // Check if you have a running session
-            for (Cookie cookie : cookies) {
-                if (!cookie.getName().equals("token")) continue;
-
-                String token = cookie.getValue();
-                return sessionService.isValidSession(token);
-            }
-        }
-
-        return false;
+        if (token == null) return false;
+        else return sessionService.isValidSession(token);
     }
 }

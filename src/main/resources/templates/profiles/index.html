@@ -1,0 +1,33 @@
+<div xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+     layout:decorate="~{layouts/base}"
+     layout:fragment="content">
+
+    <div class="profiles">
+        <header>
+            <h1>Wie kijkt er?</h1>
+            <p>Kies een profiel om verder te gaan.</p>
+        </header>
+
+        <div class="profile-grid">
+            <div class="profile-card" th:each="item : ${profiles}">
+                <form hx-post="/profile/select">
+                    <input type="hidden" name="profileId" th:value="${item.id}">
+                    <button type="submit" class="profile-avatar"
+                            th:text="${#strings.toUpperCase(#strings.substring(item.name, 0, 1))}"
+                            th:aria-label="|Kijken als ${item.name}|">
+                    </button>
+                </form>
+
+                <strong th:text="${item.name}"></strong><br>
+                <a th:href="@{/profile/edit(profileId=${item.id})}" class="secondary">Bewerken</a>
+            </div>
+
+            <div class="profile-card">
+                <a href="/profile/create" role="button" class="profile-avatar outline secondary"
+                   aria-label="Profiel toevoegen">+</a>
+                <strong>Nieuw profiel</strong>
+            </div>
+        </div>
+    </div>
+
+</div>

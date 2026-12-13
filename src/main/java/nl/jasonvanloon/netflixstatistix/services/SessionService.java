@@ -1,5 +1,7 @@
 package nl.jasonvanloon.netflixstatistix.services;
 
+import jakarta.servlet.http.Cookie;
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.constraints.NotNull;
 import lombok.RequiredArgsConstructor;
 import nl.jasonvanloon.netflixstatistix.models.Account;
@@ -52,6 +54,27 @@ public class SessionService {
         } catch (IllegalArgumentException e) {
             return false;
         }
+    }
+
+    public @Nullable String getTokenFromCookies(HttpServletRequest request) {
+        Cookie[] cookies = request.getCookies();
+
+        String token = null;
+        if (cookies != null) {
+            // Check if you have a running session
+            for (Cookie cookie : cookies) {
+                if (!cookie.getName().equals("token")) continue;
+
+                token = cookie.getValue();
+            }
+        }
+
+        return token;
+    }
+
+    public @Nullable Account getAccountFromSession(String token) {
+        Optional<Session> session = sessionRepository.getSessionsByUuid(UUID.fromString(token));
+        return session.map(Session::getAccount).orElse(null);
     }
 
     @Scheduled(fixedRate = 300000)
