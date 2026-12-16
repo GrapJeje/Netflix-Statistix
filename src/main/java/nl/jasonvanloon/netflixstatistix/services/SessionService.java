@@ -7,6 +7,7 @@ import lombok.RequiredArgsConstructor;
 import nl.jasonvanloon.netflixstatistix.models.Account;
 import nl.jasonvanloon.netflixstatistix.models.Profile;
 import nl.jasonvanloon.netflixstatistix.models.Session;
+import nl.jasonvanloon.netflixstatistix.repositories.ProfileRepository;
 import nl.jasonvanloon.netflixstatistix.repositories.SessionRepository;
 import org.jspecify.annotations.Nullable;
 import org.springframework.scheduling.annotation.Scheduled;
@@ -20,6 +21,7 @@ import java.util.UUID;
 @RequiredArgsConstructor
 public class SessionService {
     final SessionRepository sessionRepository;
+    final ProfileRepository profileRepository;
 
     public Session createSession(@NotNull Account account, @Nullable Profile profile) {
         // Create the new session
@@ -72,9 +74,44 @@ public class SessionService {
         return token;
     }
 
+    @Nullable Long getSelectedProfileFromCookies(HttpServletRequest request) {
+        Cookie[] cookies = request.getCookies();
+
+        String token = null;
+        if (cookies != null) {
+            // Check if you have a running session
+            for (Cookie cookie : cookies) {
+                if (!cookie.getName().equals("selected_profile")) continue;
+
+                token = cookie.getValue();
+            }
+        }
+
+        // If the token is not valid, return early
+        if (token == null) return null;
+
+        // Format the string to an int
+        Long id;
+        try {
+            id = Long.parseLong(token);
+        } catch (NumberFormatException ex) {
+            System.out.println("Invalid selected_profile found!");
+            return null;
+        }
+
+        return id;
+    }
+
     public @Nullable Account getAccountFromSession(String token) {
         Optional<Session> session = sessionRepository.getSessionsByUuid(UUID.fromString(token));
         return session.map(Session::getAccount).orElse(null);
+    }
+
+    public @Nullable Profile getSelectedProfile(HttpServletRequest request) {
+        Long selectedProfileId = this.getSelectedProfileFromCookies(request);
+        if (selectedProfileId == null) return null; // Only allow valid profileId's
+
+        return profileRepository.getReferenceById(selectedProfileId);
     }
 
     @Scheduled(fixedRate = 300000)

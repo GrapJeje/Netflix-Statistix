@@ -8,6 +8,7 @@ import lombok.RequiredArgsConstructor;
 import nl.jasonvanloon.netflixstatistix.models.Account;
 import nl.jasonvanloon.netflixstatistix.models.Profile;
 import nl.jasonvanloon.netflixstatistix.repositories.ProfileRepository;
+import nl.jasonvanloon.netflixstatistix.services.AccountService;
 import nl.jasonvanloon.netflixstatistix.services.CookieService;
 import nl.jasonvanloon.netflixstatistix.services.SessionService;
 import org.jspecify.annotations.Nullable;
@@ -25,11 +26,11 @@ import java.time.Duration;
 @RequiredArgsConstructor
 public class ProfileController {
     final ProfileRepository profileRepository;
-    final SessionService sessionService;
+    final AccountService accountService;
 
     @GetMapping("/profiles")
     public String index(Model model, HttpServletRequest request, HttpServletResponse response) {
-        Account account = this.getAccount(request);
+        Account account = accountService.getAccount(request);
         if (account == null) return "redirect:/login";
 
         // Remove the selected profile
@@ -43,7 +44,7 @@ public class ProfileController {
 
     @GetMapping("/profile/create")
     public String showCreate(Model model, HttpServletRequest request) {
-        if (this.getAccount(request) == null) return "redirect:/login";
+        if (accountService.getAccount(request) == null) return "redirect:/login";
 
         model.addAttribute("profile", new Profile());
 
@@ -52,7 +53,7 @@ public class ProfileController {
 
     @GetMapping("/profile/edit")
     public String showEdit(@RequestParam Long profileId, Model model, HttpServletRequest request) {
-        Account account = this.getAccount(request);
+        Account account = accountService.getAccount(request);
         if (account == null) return "redirect:/login";
 
         // Check if the profile belongs to the account
@@ -68,7 +69,7 @@ public class ProfileController {
     @GetMapping("/profile/menu")
     public String menu(Model model, HttpServletRequest request, HttpServletResponse response) {
         // Loaded through HTMX, so redirect with a header
-        Account account = this.getAccount(request);
+        Account account = accountService.getAccount(request);
         if (account == null) {
             response.setHeader("HX-Redirect", "/login");
             return null;
@@ -82,7 +83,7 @@ public class ProfileController {
     @PostMapping("/profile/create")
     public String create(@Valid @ModelAttribute Profile profile, BindingResult bindingResult, HttpServletRequest request,
                          HttpServletResponse response) {
-        Account account = this.getAccount(request);
+        Account account = accountService.getAccount(request);
         if (account == null) {
             response.setHeader("HX-Redirect", "/login");
             return null;
@@ -105,7 +106,7 @@ public class ProfileController {
     @PostMapping("/profile/edit")
     public String edit(@RequestParam Long profileId, @Valid @ModelAttribute Profile updatedProfile, BindingResult bindingResult,
                        HttpServletRequest request, HttpServletResponse response, Model model) {
-        Account account = this.getAccount(request);
+        Account account = accountService.getAccount(request);
         if (account == null) {
             response.setHeader("HX-Redirect", "/login");
             return null;
@@ -136,7 +137,7 @@ public class ProfileController {
 
     @PostMapping("/profile/delete")
     public void delete(@RequestParam Long profileId, HttpServletRequest request, HttpServletResponse response) {
-        Account account = this.getAccount(request);
+        Account account = accountService.getAccount(request);
         if (account == null) {
             response.setHeader("HX-Redirect", "/login");
             return;
@@ -173,7 +174,7 @@ public class ProfileController {
 
     @PostMapping("/profile/select")
     public void selectProfile(@RequestParam Long profileId, HttpServletRequest request, HttpServletResponse response) {
-        Account account = this.getAccount(request);
+        Account account = accountService.getAccount(request);
         if (account == null) {
             response.setHeader("HX-Redirect", "/login");
             return;
@@ -193,22 +194,5 @@ public class ProfileController {
 
         response.addCookie(cookie);
         response.setHeader("HX-Redirect", "/");
-    }
-
-    @Nullable
-    Account getAccount(HttpServletRequest request) {
-        String token = sessionService.getTokenFromCookies(request);
-
-        if (token == null) return null;
-
-        Account account = sessionService.getAccountFromSession(token);
-
-        // If the account does not exist, invalidate the session
-        if (account == null) {
-            sessionService.invalidateSession(token);
-            return null;
-        }
-
-        return account;
     }
 }

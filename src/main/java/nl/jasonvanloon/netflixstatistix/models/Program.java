@@ -47,6 +47,10 @@ public class Program {
     @OneToMany(mappedBy = "program")
     List<WatchHistory> watchHistory = new ArrayList<>();
 
+    public boolean isSeries() {
+        return !episodes.isEmpty();
+    }
+
     public enum ProgramType {
         MOVIE,
         SERIES
