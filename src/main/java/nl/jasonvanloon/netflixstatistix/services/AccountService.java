@@ -12,7 +12,6 @@ import org.springframework.stereotype.Service;
 @Service
 @RequiredArgsConstructor
 public class AccountService {
-    final ProfileRepository profileRepository;
     final SessionService sessionService;
 
     public @Nullable Account getAccount(HttpServletRequest request) {
@@ -34,7 +33,6 @@ public class AccountService {
     public @Nullable Profile getProfile(HttpServletRequest request) {
         // First we validate if the account exists
         if (this.getAccount(request) == null) return null;
-
-        String selectedProfile;
+        return sessionService.getSelectedProfile(request);
     }
 }

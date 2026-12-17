@@ -106,3 +106,28 @@ div:has(> .auth-card:not(.profile-form)) {
     place-items: center;
     min-height: 90vh;
 }
+
+.program-row {
+    display: flex;
+    gap: 2rem;
+    overflow-x: auto;
+    text-align: center;
+}
+
+.program-row .profile-card {
+    flex-shrink: 0;
+}
+
+.program-poster {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 2 / 3;
+}
+
+.program-poster img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}

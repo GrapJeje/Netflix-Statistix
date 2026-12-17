@@ -1,0 +1,24 @@
+<div xmlns:th="http://www.thymeleaf.org"
+     th:fragment="card(program)"
+     class="profile-card">
+
+    <a th:href="@{/program/{id}(id=${program.id})}"
+       th:aria-label="${program.name}"
+       role="button"
+       class="profile-avatar program-poster">
+        <span th:text="${#strings.toUpperCase(#strings.substring(program.name, 0, 1))}"></span>
+
+        <img th:if="${!#strings.isEmpty(program.imageName)}"
+             th:src="@{/images/{image}(image=${program.imageName})}"
+             alt=""
+             onerror="this.remove()">
+    </a>
+
+    <strong th:text="${program.name}"></strong><br>
+    <small class="secondary">
+        <span th:text="${program.type.name() == 'SERIES'} ? 'Serie' : 'Film'"></span>
+        <span th:if="${program.type.name() == 'MOVIE' and program.duration != null}"
+              th:text="|· ${program.duration} min|"></span>
+        <span th:if="${program.age != null}" th:text="|· ${program.age}+|"></span>
+    </small>
+</div>

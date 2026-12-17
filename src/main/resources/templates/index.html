@@ -1,7 +1,49 @@
-<div xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+<div xmlns:th="http://www.thymeleaf.org"
+     xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
      layout:decorate="~{layouts/base}"
      layout:fragment="content">
 
-    <h1>KAAS</h1>
+    <header>
+        <h1>Films en series</h1>
+        <p class="secondary">Ontdek wat je nu kunt kijken.</p>
+    </header>
+
+    <form method="get" th:action="@{/}">
+        <fieldset role="group">
+            <select name="type" aria-label="Filter op soort" onchange="this.form.submit()">
+                <option value="">Films en series</option>
+                <option value="MOVIE" th:selected="${selectedType == 'MOVIE'}">Films</option>
+                <option value="SERIES" th:selected="${selectedType == 'SERIES'}">Series</option>
+            </select>
+
+            <select name="genreId" aria-label="Filter op genre" onchange="this.form.submit()">
+                <option value="">Alle genres</option>
+                <option th:each="genre : ${genres}"
+                        th:value="${genre.id}"
+                        th:text="${genre.name}"
+                        th:selected="${genre.id == selectedGenre}"></option>
+            </select>
+        </fieldset>
+    </form>
+
+    <section th:if="${!#lists.isEmpty(suggestedPrograms)}">
+        <h3>Aanbevolen voor jou</h3>
+        <div class="program-row">
+            <th:block th:each="program : ${suggestedPrograms}">
+                <div th:replace="~{fragments/program-card :: card(${program})}"></div>
+            </th:block>
+        </div>
+    </section>
+
+    <section th:each="entry : ${programs}">
+        <h3 th:text="${entry.key.name}"></h3>
+        <div class="program-row">
+            <th:block th:each="program : ${entry.value}">
+                <div th:replace="~{fragments/program-card :: card(${program})}"></div>
+            </th:block>
+        </div>
+    </section>
+
+    <p th:if="${programs.isEmpty()}">Geen programma's gevonden.</p>
 
 </div>

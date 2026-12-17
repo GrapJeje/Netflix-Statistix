@@ -48,7 +48,7 @@ public class Program {
     List<WatchHistory> watchHistory = new ArrayList<>();
 
     public boolean isSeries() {
-        return !episodes.isEmpty();
+        return type == ProgramType.SERIES && !episodes.isEmpty();
     }
 
     public enum ProgramType {

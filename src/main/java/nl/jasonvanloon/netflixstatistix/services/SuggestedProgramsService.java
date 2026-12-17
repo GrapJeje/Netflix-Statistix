@@ -47,8 +47,8 @@ public class SuggestedProgramsService {
      * {@code 50 + 30 - 25 + round((70 + 10) / 2) = 95}.
      *
      * @param profile the profile to suggest programs for
-     * @return unwatched programs from the watched genres, sorted by score (descending);
-     *         empty when no watch history qualifies
+     * @return at most 25 unwatched programs from the watched genres, sorted by score
+     *         (descending); empty when no watch history qualifies
      */
     public List<Program> getSuggestedPrograms(Profile profile) {
         // Get the watchHistory of this profile, the program needs to be watched for a minimum of 50%
@@ -142,8 +142,9 @@ public class SuggestedProgramsService {
             suggestedPrograms.sort((a, b) -> Integer.compare(b.score(), a.score()));
         }
 
-        // Return programs sorted by score
+        // Return the highest scoring programs
         return suggestedPrograms.stream()
+                .limit(25)
                 .map(SuggestedProgram::program)
                 .toList();
     }
