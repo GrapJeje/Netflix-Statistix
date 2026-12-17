@@ -29,10 +29,10 @@
 - [X] Account + data kunnen verwijderen
 
 ## 5. Programmaoverzicht
-- [ ] Overzichtspagina met alle films en series.
-- [ ] Programma's kunnen filteren op genre.
-- [ ] Onderscheid maken tussen films en series.
-- [ ] Aanbevolen series weergeven op basis van bekeken series.
+- [x] Overzichtspagina met alle films en series.
+- [x] Programma's kunnen filteren op genre.
+- [x] Onderscheid maken tussen films en series.
+- [x] Aanbevolen series weergeven op basis van bekeken series.
 
 ## 6. Programmadetails
 - [ ] Detailpagina voor films.
